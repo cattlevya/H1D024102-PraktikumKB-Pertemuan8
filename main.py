@@ -1,6 +1,4 @@
 # Klasifikasi Gambar Rock Paper Scissors menggunakan Convolutional Neural Network (CNN)
-# Dataset: Rock Paper Scissors Images (Kaggle — drgfreeman/rockpaperscissors)
-# Framework: TensorFlow & Keras
 
 # 1. Import Library
 import numpy as np
@@ -11,9 +9,6 @@ from tensorflow.keras.layers import Dense, Flatten, Conv2D, MaxPooling2D
 from tensorflow.keras.preprocessing.image import ImageDataGenerator
 
 # 2. Siapkan data latih dan data validasi menggunakan ImageDataGenerator
-# ImageDataGenerator memudahkan preprocessing, pelabelan otomatis, dan augmentasi gambar
-# rescale=1./255 — normalisasi nilai piksel dari [0, 255] menjadi [0, 1]
-# validation_split=0.2 — 20% data digunakan sebagai data validasi
 dataset_path = "./dataset/rps-cv-images"
 
 train_datagen = ImageDataGenerator(
@@ -40,8 +35,6 @@ validation_generator = train_datagen.flow_from_directory(
 )
 
 # 3. Bangun arsitektur model CNN menggunakan Sequential
-# Arsitektur: Conv2D(32) -> MaxPool -> Conv2D(64) -> MaxPool -> Conv2D(128) -> MaxPool
-#             -> Flatten -> Dense(512, ReLU) -> Dense(3, Softmax)
 model = Sequential([
     # Blok konvolusi 1 — mengekstraksi fitur dasar (tepi, tekstur)
     Conv2D(32, (3, 3), activation='relu', input_shape=(150, 150, 3)),
@@ -70,9 +63,6 @@ model = Sequential([
 model.summary()
 
 # 4. Kompilasi model
-# Loss: categorical_crossentropy — digunakan untuk klasifikasi multi-kelas dengan one-hot label
-# Optimizer: adam — metode adaptif untuk memperbarui bobot model
-# Metrics: accuracy — metrik yang dipantau selama pelatihan dan evaluasi
 model.compile(
     loss='categorical_crossentropy',
     optimizer='adam',
@@ -80,8 +70,6 @@ model.compile(
 )
 
 # 5. Latih model menggunakan data latih selama 10 epoch
-# ImageDataGenerator secara otomatis memberikan label sesuai nama direktori gambar
-# Contoh: gambar di direktori "rock" akan otomatis dilabeli sebagai "rock"
 history = model.fit(
     train_generator,
     validation_data=validation_generator,
